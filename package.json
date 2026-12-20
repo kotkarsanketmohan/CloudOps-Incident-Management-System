@@ -1,0 +1,27 @@
+{
+  "name": "cloudops",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "install:all": "npm install",
+    "dev": "concurrently -k \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "seed": "node backend/src/seed.js",
+    "test": "npm test --workspaces",
+    "lint": "eslint backend/src frontend/src",
+    "build": "npm run build -w frontend",
+    "format": "prettier --write backend/src frontend/src"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "concurrently": "^9.2.5",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react": "^7.37.5",
+    "globals": "^16.5.0",
+    "prettier": "^3.10.3"
+  }
+}

@@ -1,0 +1,765 @@
+{
+  "info": {
+    "name": "CloudOps local demo",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000/api/v1"
+    },
+    {
+      "key": "userId",
+      "value": ""
+    },
+    {
+      "key": "serviceId",
+      "value": ""
+    },
+    {
+      "key": "incidentId",
+      "value": ""
+    },
+    {
+      "key": "noteId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "health",
+      "item": [
+        {
+          "name": "GET health",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/health",
+            "header": [
+              {
+                "key": "X-CloudOps",
+                "value": "1"
+              }
+            ],
+            "description": "Public readiness"
+          }
+        }
+      ]
+    },
+    {
+      "name": "auth",
+      "item": [
+        {
+          "name": "POST auth/login",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/login",
+            "header": [
+              {
+                "key": "X-CloudOps",
+                "value": "1"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Public, sets cookie",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@cloudops.test\",\n  \"password\": \"OrbitDemo42!\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST auth/register",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/register",
+            "header": [
+              {
+                "key": "X-CloudOps",
+                "value": "1"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Public, creates Viewer",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Demo\",\n  \"email\": \"new@example.org\",\n  \"password\": \"ExamplePass42!\"\n}"
+            }
+          }
+        },
+        {
+          "name": "GET auth/me",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/auth/me",
+            "header": [
+              {
+                "key": "X-CloudOps",
+                "value": "1"
+              }
+            ],
+            "description": "Own session"
+          }
+        },
+        {
+          "name": "PATCH auth/profile",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/auth/profile",
+            "header": [
+              {
+                "key": "X-CloudOps",
+                "value": "1"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Own profile",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Demo user\"\n}"
+            }
+          }
+        },
+        {
+          "name": "PATCH auth/change-password",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/auth/change-password",
+            "header": [
+              {
+                "key": "X-CloudOps",
+                "value": "1"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Own password, renews cookie",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"current\": \"OrbitDemo42!\",\n  \"password\": \"NewExample42!\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST auth/logout",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/logout",
+            "header": [
+              {
+                "key": "X-CloudOps",
+                "value": "1"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Revoke all own sessions",
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "incidents",
+      "item": [
+        {
+          "name": "GET incidents",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/incidents",
+            "header": [
+              {
+                "key": "X-CloudOps",
+                "value": "1"
+              }
+            ],
+            "description": "Paginated items, total, page, limit"
+          }
+        },
+        {
+          "name": "GET incidents/export",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/incidents/export",
+            "header": [
+              {
+                "key": "X-CloudOps",
+                "value": "1"
+              }
+            ],
+            "description": "CSV with same filters"
+          }
+        },
+        {
+          "name": "GET incidents/{{incidentId}}",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/incidents/{{incidentId}}",
+            "header": [
+              {
+                "key": "X-CloudOps",
+                "value": "1"
+              }
+            ],
+            "description": "Incident and references"
+          }
+        },
+        {
+          "name": "GET incidents/{{incidentId}}/timeline",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/incidents/{{incidentId}}/timeline",
+            "header": [
+              {
+                "key": "X-CloudOps",
+                "value": "1"
+              }
+            ],
+            "description": "Newest events first"
+          }
+        },
+        {
+          "name": "GET incidents/{{incidentId}}/comments",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/incidents/{{incidentId}}/comments",
+            "header": [
+              {
+                "key": "X-CloudOps",
+                "value": "1"
+              }
+            ],
+            "description": "Discussion"
+          }
+        },
+        {
+          "name": "POST incidents",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/incidents",
+            "header": [
+              {
+                "key": "X-CloudOps",
+                "value": "1"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Admin or Engineer",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Gateway timeout\",\n  \"description\": \"Repeated 503 responses\",\n  \"category\": \"Application\",\n  \"severity\": \"High\",\n  \"service\": \"{{serviceId}}\",\n  \"tags\": [\n    \"api\"\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "PATCH incidents/{{incidentId}}",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/incidents/{{incidentId}}",
+            "header": [
+              {
+                "key": "X-CloudOps",
+                "value": "1"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Admin, assigned engineer or unassigned reporter",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rootCause\": \"Bad configuration\",\n  \"resolution\": \"Rolled back\"\n}"
+            }
+          }
+        },
+        {
+          "name": "PATCH incidents/{{incidentId}}/status",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/incidents/{{incidentId}}/status",
+            "header": [
+              {
+                "key": "X-CloudOps",
+                "value": "1"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Same edit permissions. Resolution needs owner or admin and summary",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Acknowledged\"\n}"
+            }
+          }
+        },
+        {
+          "name": "PATCH incidents/{{incidentId}}/assign",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/incidents/{{incidentId}}/assign",
+            "header": [
+              {
+                "key": "X-CloudOps",
+                "value": "1"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Admin or engineer claiming an unassigned incident. Admin can pass null",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"assignee\": \"{{userId}}\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST incidents/{{incidentId}}/comments",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/incidents/{{incidentId}}/comments",
+            "header": [
+              {
+                "key": "X-CloudOps",
+                "value": "1"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Engineer or Admin",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"Investigating\"\n}"
+            }
+          }
+        },
+        {
+          "name": "DELETE incidents/{{incidentId}}",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/incidents/{{incidentId}}",
+            "header": [
+              {
+                "key": "X-CloudOps",
+                "value": "1"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Admin, soft delete",
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "services",
+      "item": [
+        {
+          "name": "GET services",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/services",
+            "header": [
+              {
+                "key": "X-CloudOps",
+                "value": "1"
+              }
+            ],
+            "description": "Active inventory and incident counts"
+          }
+        },
+        {
+          "name": "GET services/{{serviceId}}",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/services/{{serviceId}}",
+            "header": [
+              {
+                "key": "X-CloudOps",
+                "value": "1"
+              }
+            ],
+            "description": "Service detail"
+          }
+        },
+        {
+          "name": "POST services",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/services",
+            "header": [
+              {
+                "key": "X-CloudOps",
+                "value": "1"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Admin",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Catalog\",\n  \"category\": \"API\",\n  \"environment\": \"Test\",\n  \"owner\": \"{{userId}}\",\n  \"description\": \"Catalog service\",\n  \"status\": \"Operational\"\n}"
+            }
+          }
+        },
+        {
+          "name": "PATCH services/{{serviceId}}",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/services/{{serviceId}}",
+            "header": [
+              {
+                "key": "X-CloudOps",
+                "value": "1"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Admin",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Degraded\"\n}"
+            }
+          }
+        },
+        {
+          "name": "DELETE services/{{serviceId}}",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/services/{{serviceId}}",
+            "header": [
+              {
+                "key": "X-CloudOps",
+                "value": "1"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Admin, archive with no active incidents",
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "users",
+      "item": [
+        {
+          "name": "GET users",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/users",
+            "header": [
+              {
+                "key": "X-CloudOps",
+                "value": "1"
+              }
+            ],
+            "description": "Active directory, admins also see emails and inactive users"
+          }
+        },
+        {
+          "name": "GET users/{{userId}}",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/users/{{userId}}",
+            "header": [
+              {
+                "key": "X-CloudOps",
+                "value": "1"
+              }
+            ],
+            "description": "Admin only"
+          }
+        },
+        {
+          "name": "PATCH users/{{userId}}/role",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/users/{{userId}}/role",
+            "header": [
+              {
+                "key": "X-CloudOps",
+                "value": "1"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Admin, other user only",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"role\": \"Engineer\"\n}"
+            }
+          }
+        },
+        {
+          "name": "PATCH users/{{userId}}/status",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/users/{{userId}}/status",
+            "header": [
+              {
+                "key": "X-CloudOps",
+                "value": "1"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Admin, other user only",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"active\": true\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "activity",
+      "item": [
+        {
+          "name": "GET activity",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/activity",
+            "header": [
+              {
+                "key": "X-CloudOps",
+                "value": "1"
+              }
+            ],
+            "description": "Latest 150 events, non-admins see incident events"
+          }
+        }
+      ]
+    },
+    {
+      "name": "notifications",
+      "item": [
+        {
+          "name": "GET notifications",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/notifications",
+            "header": [
+              {
+                "key": "X-CloudOps",
+                "value": "1"
+              }
+            ],
+            "description": "Own notices only"
+          }
+        },
+        {
+          "name": "PATCH notifications/read-all",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/notifications/read-all",
+            "header": [
+              {
+                "key": "X-CloudOps",
+                "value": "1"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Own notices only",
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        },
+        {
+          "name": "PATCH notifications/{{noteId}}/read",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/notifications/{{noteId}}/read",
+            "header": [
+              {
+                "key": "X-CloudOps",
+                "value": "1"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Own notices only",
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "search",
+      "item": [
+        {
+          "name": "GET search?q=gateway",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/search?q=gateway",
+            "header": [
+              {
+                "key": "X-CloudOps",
+                "value": "1"
+              }
+            ],
+            "description": "Incidents and services, plus team for admins"
+          }
+        }
+      ]
+    },
+    {
+      "name": "analytics",
+      "item": [
+        {
+          "name": "GET analytics/overview?days=30",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/analytics/overview?days=30",
+            "header": [
+              {
+                "key": "X-CloudOps",
+                "value": "1"
+              }
+            ],
+            "description": "Signed-in users, selected creation period"
+          }
+        },
+        {
+          "name": "GET analytics/trends?days=30",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/analytics/trends?days=30",
+            "header": [
+              {
+                "key": "X-CloudOps",
+                "value": "1"
+              }
+            ],
+            "description": "Signed-in users, selected creation period"
+          }
+        },
+        {
+          "name": "GET analytics/severity?days=30",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/analytics/severity?days=30",
+            "header": [
+              {
+                "key": "X-CloudOps",
+                "value": "1"
+              }
+            ],
+            "description": "Signed-in users, selected creation period"
+          }
+        },
+        {
+          "name": "GET analytics/status?days=30",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/analytics/status?days=30",
+            "header": [
+              {
+                "key": "X-CloudOps",
+                "value": "1"
+              }
+            ],
+            "description": "Signed-in users, selected creation period"
+          }
+        },
+        {
+          "name": "GET analytics/services?days=30",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/analytics/services?days=30",
+            "header": [
+              {
+                "key": "X-CloudOps",
+                "value": "1"
+              }
+            ],
+            "description": "Signed-in users, selected creation period"
+          }
+        },
+        {
+          "name": "GET analytics/workload?days=30",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/analytics/workload?days=30",
+            "header": [
+              {
+                "key": "X-CloudOps",
+                "value": "1"
+              }
+            ],
+            "description": "Signed-in users, selected creation period"
+          }
+        },
+        {
+          "name": "GET analytics/export?days=30",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/analytics/export?days=30",
+            "header": [
+              {
+                "key": "X-CloudOps",
+                "value": "1"
+              }
+            ],
+            "description": "Signed-in users, CSV"
+          }
+        }
+      ]
+    }
+  ]
+}
