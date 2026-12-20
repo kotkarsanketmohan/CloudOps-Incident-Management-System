@@ -129,25 +129,43 @@ For a manual check, create a uniquely named incident as Admin. Sign in as the as
 
 ## Code0 development notes
 
-I used the [Code0 VS Code extension](https://marketplace.visualstudio.com/items?itemName=frigga.code0) during the review of CloudOps. ChatGPT also assisted with the initial implementation and demo preparation.
+I used the [Code0 VS Code extension](https://marketplace.visualstudio.com/items?itemName=frigga.code0) for five practical review and testing activities in CloudOps. ChatGPT also assisted with the initial implementation and demo preparation.
 
-<!-- Before publishing, keep 3–5 activities you actually completed. Replace each bracketed field with your own evidence. A review can end with no change. -->
-| Activity | What Code0 suggested | My independent check | Outcome |
+The Code0 sessions were primarily read-only reviews. They helped identify improvements in architecture, security, data consistency, responsive design and test coverage. Proposed source-code changes remained subject to approval.
+
+### Five Code0 activities
+
+| Activity | What Code0 suggested or identified | Independent verification and evidence | Outcome |
 | --- | --- | --- | --- |
-| Trace incident creation through React, Express and MongoDB | [Specific finding] | [Files or request checked] | [Result] |
-| Review Admin, Engineer and Viewer permissions | [Specific finding] | [Role and operation checked] | [Result] |
-| Check incident validation and status transitions | [Specific finding] | [Input and API response] | [Result] |
-| Review responsive layouts | [Specific finding] | [Screen size and behavior observed] | [Result] |
-| Review Playwright incident lookup | [Specific finding] | [Test run or locator checked] | [Result] |
+| **1. Architecture review** | Mapped the three-tier MERN architecture, including React Router, TanStack Query, Axios, Express middleware, JWT authentication, Mongoose models, activity logs and notifications. | The recorded walkthrough demonstrates creating an incident, assigning it to an engineer and retrieving its updated state across user sessions. The internal request flow is documented in the architecture section above. | Architecture and component responsibilities documented. |
+| **2. Authentication and security** | Reviewed JWT lifecycle, password processing, protected REST endpoints, role permissions and authentication tests; recommended strengthening existing controls. | The recorded walkthrough shows distinct Admin, Engineer and Viewer interfaces, including incident assignment, engineer status changes and read-only incident access for Viewer. Direct API authorization and authentication-bypass testing were not established by this review. | Read-only security review completed; implementation pending approval. |
+| **3. API and database validation** | Recommended requiring a resolution when entering Resolved or Closed, coordinating incident/activity/notification writes, and protecting relationships against concurrent service archival or user deactivation. | The demo records a new incident, an assignment, valid status transitions, a resolution summary and retrieval of the closed record. Invalid requests and concurrent-write scenarios still require targeted API checks. | Validation and data-consistency improvements identified; no source modifications reported. |
+| **4. Frontend and responsiveness** | Identified sidebar accessibility, inconsistent loading states, form validation gaps, chart readability and error-handling improvements; recommended preserving the existing design. | The recorded walkthrough shows desktop, tablet and mobile views, theme switching, navigation and dashboard charts. Accessibility, error-state and form-validation recommendations still require dedicated checks. | UI review completed with prioritized recommendations; no source modifications reported. |
+| **5. Testing and debugging** | Found that the Playwright demonstration could complete with insufficient assertions for important application behaviors; reviewed existing frontend and backend tests and attempted test execution. | The recorded demonstration provides separate evidence of the main user workflows. Code0's test output confirms five passing frontend tests and successful Playwright test discovery. A backend database initialization failure prevented completion of the backend suite in that session. | Frontend suite passed; backend and isolated Playwright demo verification remain incomplete. |
 
-<details open>
-<summary><strong>Selected Code0 sessions</strong></summary>
+### Code0 test results
 
-| Architecture review | Testing and debugging |
+These results are from the Code0 review session rather than a new test run after remediation.
+
+| Test suite | Test count | Result |
+| --- | ---: | --- |
+| Frontend (Vitest) | 5 | All 5 passed |
+| Backend (Node.js / Supertest) | 8 | Database setup blocked |
+| Playwright test discovery | 3 | Successfully discovered |
+| CloudOps-specific Playwright demo | 1 | Execution pending in the isolated Code0 environment |
+| Playwright example tests | 2 | Unrelated to the CloudOps workflow |
+
+The frontend test run completed successfully with two non-blocking React Router future-compatibility warnings. MongoMemoryServer failed during backend database initialization, so the backend tests could not establish a pass or fail for application behavior in that session. Playwright discovery confirms the tests were found, not that they passed.
+
+### Selected Code0 screenshots
+
+| Architecture analysis | Testing and debugging |
 | --- | --- |
 | [![Code0 architecture review](docs/code0/01-architecture.png)](docs/code0/01-architecture.png) | [![Code0 testing review](docs/code0/05-testing.png)](docs/code0/05-testing.png) |
 
-</details>
+### AI-assisted development experience
+
+Code0 helped connect the application structure to its operational workflows, identify areas needing closer verification and interpret test output. I distinguish the observed demo behavior and completed test runs from suggested changes and pending checks. The reviews did not establish that every proposed fix was implemented or that the application had passed a comprehensive security audit.
 
 ## Known limitations
 
